@@ -152,18 +152,24 @@ async function load(fresh = false): Promise<Artwork[]> {
     if (!a.square) return a;
     const item = byId.get(a.square.itemId);
     if (!item?.item_data) return { ...a, available: false };
-    const variation = item.item_data.variations?.find((v) => v.id === a.square!.variationId);
+    // Every piece has one variation, so use it when no variationId is given.
+    // If there are ever more, the piece is treated as sold until one is chosen.
+    const variations = item.item_data.variations ?? [];
+    const variation = a.square.variationId
+      ? variations.find((v) => v.id === a.square!.variationId)
+      : variations.length === 1 ? variations[0] : undefined;
     const vd = variation?.item_variation_data;
     const soldOut =
       item.is_deleted ||
       !variation ||
-      sold.has(a.square.variationId) ||
+      sold.has(variation.id) ||
       Boolean(vd?.location_overrides?.some((l) => l.location_id === location && l.sold_out)) ||
       Boolean(item.item_data.categories?.some((c) => soldOutCategoryIds.has(c.id)));
     const imageId = item.item_data.image_ids?.[0];
     const squareImage = imageId ? byId.get(imageId)?.image_data?.url : undefined;
     return {
       ...a,
+      square: { ...a.square, variationId: variation?.id ?? a.square.variationId },
       price: vd?.price_money ? vd.price_money.amount / 100 : a.price,
       available: a.available && !soldOut,
       image: a.localPhoto ? a.image : squareImage ?? a.image,

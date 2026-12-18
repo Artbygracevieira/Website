@@ -48,7 +48,7 @@ Then open http://localhost:3000. Without a token the site still runs, using the 
 
 **Change a price or photo.** Change it in Square. The site picks it up within about a minute.
 
-**Put a new piece on the site.** In `lib/artworks.ts`, copy an entry and fill in the website title, slug, story, size, and its Square `code`, `itemId` and `variationId`. Square keeps its short code; visitors only see the website title. Save a backup photo as `public/art/<slug>.jpg`.
+**Put a new piece on the site.** In `lib/artworks.ts`, copy an entry and fill in the website title, slug, story, size, and its Square `code` and `itemId` (the last part of the address when the item is open in Square). Square keeps its short code; visitors only see the website title. Save a backup photo as `public/art/<slug>.jpg`.
 
 **How many cards show.** The site shows up to 20 cards at a time (`maxCardsOnSite` in `lib/site.ts`). New cards go at the bottom of the card list in `lib/artworks.ts` and show first. Cards over the limit wait off the site, and step in as others sell. Only cards listed in `lib/artworks.ts` can ever show; the rest of the Square card library stays booth-only.
 
