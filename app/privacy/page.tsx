@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const updated = "October 5, 2026";
+const updated = "December 17, 2026";
 
 export default function Privacy() {
   return (
@@ -79,6 +79,9 @@ export default function Privacy() {
               The site remembers what&apos;s in your cart using your browser&apos;s local storage, so it&apos;s
               still there if you leave and come back. Clearing your browser data removes it. We
               don&apos;t use advertising trackers.
+            </p>
+            <p>
+              We use Vercel Web Analytics to see which pages get visited. It doesn&apos;t use cookies.
             </p>
           </section>
 
