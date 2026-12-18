@@ -50,9 +50,9 @@ Then open http://localhost:3000. Without a token the site still runs, using the 
 
 **Put a new piece on the site.** In `lib/artworks.ts`, copy an entry and fill in the website title, slug, story, size, category, and its Square `code` and `itemId` (the last part of the address when the item is open in Square). Square keeps its short code; visitors only see the website title. Save a backup photo as `public/art/<slug>.jpg`.
 
-**Shop filters.** The Pets, Plants, People and Couples buttons on `/shop` use the `category` on each entry in `lib/artworks.ts`. A piece with a figure or face counts as `people`, even with flowers in it. Exactly two people is `couples`, which shows under both Couples and People. You can link straight to a filter: `/shop?show=pets`.
+**Shop filters.** The Pets, Plants and People buttons on `/shop` use the `category` on each entry in `lib/artworks.ts`. A piece with a figure or face counts as `people`, even with flowers in it. You can link straight to a filter: `/shop?show=pets`.
 
-**How many cards show.** The site shows up to 20 cards at a time (`maxCardsOnSite` in `lib/site.ts`), plus every available pet and couple card, which don't count toward the 20. New cards go at the bottom of the card list in `lib/artworks.ts` and show first. Cards over the limit wait off the site, and step in as others sell. Only cards listed in `lib/artworks.ts` can ever show; the rest of the Square card library stays booth-only.
+**How many cards show.** The site shows up to 20 cards at a time (`maxCardsOnSite` in `lib/site.ts`), plus every available pet card, which don't count toward the 20. New cards go at the bottom of the card list in `lib/artworks.ts` and show first. Cards over the limit wait off the site, and step in as others sell. Only cards listed in `lib/artworks.ts` can ever show; the rest of the Square card library stays booth-only.
 
 **A new event.** Add it to the top of `events` in `lib/site.ts` with a `date` like `"2026-11-14"`. Set `past: true` after it happens.
 
