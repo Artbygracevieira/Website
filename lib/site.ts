@@ -51,7 +51,7 @@ export const shipping = {
 // Most cards shown on the website at one time. The newest cards in
 // lib/artworks.ts (the ones lowest in the file) show first. When one sells,
 // the next card waiting in line takes its spot automatically.
-// Pet cards don't count toward this number: every available one shows.
+// Pet and couple cards don't count toward this number: every available one shows.
 export const maxCardsOnSite = 20;
 
 // Where email signups are saved: the "ABGV email signups" Apps Script web app,

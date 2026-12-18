@@ -9,7 +9,11 @@ const filters: { key: Category; label: string }[] = [
   { key: "pets", label: "Pets" },
   { key: "plants", label: "Plants" },
   { key: "people", label: "People" },
+  { key: "couples", label: "Couples" },
 ];
+
+const matches = (a: Artwork, key: Category) =>
+  a.category === key || (key === "people" && a.category === "couples");
 
 /** Reads the filter from the address (/shop?show=pets), so a filtered view can be linked to. */
 export function FilteredShop({ pieces }: { pieces: Artwork[] }) {
@@ -19,16 +23,17 @@ export function FilteredShop({ pieces }: { pieces: Artwork[] }) {
 
 export default function ShopBrowser({ pieces, active }: { pieces: Artwork[]; active?: Category }) {
   const path = usePathname();
-  const shown = active ? pieces.filter((a) => a.category === active) : pieces;
+  const shown = active ? pieces.filter((a) => matches(a, active)) : pieces;
   const paintings = shown.filter((a) => a.format === "canvas");
   const onPaper = shown.filter((a) => a.format === "paper");
   const cards = shown.filter((a) => a.format === "card");
   const cardPrice = cards.length ? Math.min(...cards.map((c) => c.price)) : null;
+  const samePrice = cards.every((c) => c.price === cardPrice);
   const pick = (key?: Category) => window.history.replaceState(null, "", key ? `${path}?show=${key}` : path);
 
   const options = [
     { key: undefined, label: "All", count: pieces.length },
-    ...filters.map((f) => ({ ...f, count: pieces.filter((a) => a.category === f.key).length })),
+    ...filters.map((f) => ({ ...f, count: pieces.filter((a) => matches(a, f.key)).length })),
   ];
 
   return (
@@ -71,7 +76,7 @@ export default function ShopBrowser({ pieces, active }: { pieces: Artwork[]; act
       {cards.length > 0 && (
         <section id="cards" className={s.section}>
           <div className={s.head}>
-            <h2>Cards{cardPrice ? <>, <em>{formatPrice(cardPrice)} each</em></> : null}</h2>
+            <h2>Cards{cardPrice ? <>, <em>{samePrice ? `${formatPrice(cardPrice)} each` : `from ${formatPrice(cardPrice)}`}</em></> : null}</h2>
             <p>Small originals, hand-painted on paper. Ready to frame or give as a gift.</p>
           </div>
           <div className="grid">{cards.map((a) => <ArtCard key={a.slug} art={a} />)}</div>

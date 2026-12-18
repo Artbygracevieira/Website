@@ -28,22 +28,24 @@ import { maxCardsOnSite, shipping } from "./site";
 // Drafts (not yet linked to Square) stay off the site.
 const local = all.filter((a) => !a.draft);
 
+const uncapped = (a: Artwork) => a.category === "pets" || a.category === "couples";
+
 /**
  * Keeps at most `maxCardsOnSite` available cards on the site, newest first
  * (newest = lowest in lib/artworks.ts). Cards over the limit are left out
  * completely until a spot opens. Sold cards still show on Past Work.
- * Pet cards always show and don't use up a spot.
+ * Pet and couple cards always show and don't use up a spot.
  */
 function limitCards(list: Artwork[]): Artwork[] {
   const order = new Map(all.map((a, i) => [a.slug, i]));
   const showing = new Set(
     list
-      .filter((a) => a.format === "card" && a.category !== "pets" && a.available)
+      .filter((a) => a.format === "card" && !uncapped(a) && a.available)
       .sort((a, b) => order.get(b.slug)! - order.get(a.slug)!)
       .slice(0, maxCardsOnSite)
       .map((a) => a.slug)
   );
-  const kept = list.filter((a) => a.format !== "card" || a.category === "pets" || !a.available || showing.has(a.slug));
+  const kept = list.filter((a) => a.format !== "card" || uncapped(a) || !a.available || showing.has(a.slug));
   // Newest cards first everywhere they are listed.
   const cards = kept.filter((a) => a.format === "card").sort((a, b) => order.get(b.slug)! - order.get(a.slug)!);
   return [...kept.filter((a) => a.format !== "card"), ...cards];
