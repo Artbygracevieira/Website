@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
       { source: "/cart", destination: "/shop", permanent: true },
       // "Built in Bloom" was renamed "Glorious Bloom"
       { source: "/shop/built-in-bloom", destination: "/shop/glorious-bloom", permanent: true },
+      // "Cheek to Cheek" was renamed "Leaning In"
+      { source: "/shop/cheek-to-cheek", destination: "/shop/leaning-in", permanent: true },
       ...artworks
         .filter((a) => a.oldPath)
         .map((a) => ({ source: a.oldPath!, destination: `/shop/${a.slug}`, permanent: true })),

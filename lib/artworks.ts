@@ -721,9 +721,9 @@ export const artworks: Artwork[] = [
   },
   // Couples on paper, December 2026. Confirm sizes with Grace.
   {
-    slug: "cheek-to-cheek",
+    slug: "leaning-in",
     category: "couples",
-    title: "Cheek to Cheek",
+    title: "Leaning In",
     price: 100,
     square: { code: "20", itemId: "4RLAKXYSSLPXL4YWXYV33XD6" },
     available: true,
@@ -732,8 +732,8 @@ export const artworks: Artwork[] = [
     localPhoto: true,
     size: "9 x 12 in",
     medium: "Hand-painted on paper",
-    story: ["Two faces drawn in black line, leaning together, one with deep green hair and one with bright red. Their yellow and blue collars cross at the bottom."],
-    image: "/art/cheek-to-cheek.jpg",
+    story: ["Two faces drawn in black line, heads tipped together, one with deep green hair and one with bright red. Their yellow and blue collars cross at the bottom."],
+    image: "/art/leaning-in.jpg",
   },
   {
     slug: "out-for-a-walk",
