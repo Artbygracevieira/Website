@@ -32,17 +32,18 @@ const local = all.filter((a) => !a.draft);
  * Keeps at most `maxCardsOnSite` available cards on the site, newest first
  * (newest = lowest in lib/artworks.ts). Cards over the limit are left out
  * completely until a spot opens. Sold cards still show on Past Work.
+ * Pet cards always show and don't use up a spot.
  */
 function limitCards(list: Artwork[]): Artwork[] {
   const order = new Map(all.map((a, i) => [a.slug, i]));
   const showing = new Set(
     list
-      .filter((a) => a.format === "card" && a.available)
+      .filter((a) => a.format === "card" && a.category !== "pets" && a.available)
       .sort((a, b) => order.get(b.slug)! - order.get(a.slug)!)
       .slice(0, maxCardsOnSite)
       .map((a) => a.slug)
   );
-  const kept = list.filter((a) => a.format !== "card" || !a.available || showing.has(a.slug));
+  const kept = list.filter((a) => a.format !== "card" || a.category === "pets" || !a.available || showing.has(a.slug));
   // Newest cards first everywhere they are listed.
   const cards = kept.filter((a) => a.format === "card").sort((a, b) => order.get(b.slug)! - order.get(a.slug)!);
   return [...kept.filter((a) => a.format !== "card"), ...cards];

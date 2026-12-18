@@ -13,6 +13,9 @@
 // Square code and IDs in, and save a photo as /public/art/<slug>.jpg as a backup.
 
 export type Format = "canvas" | "paper" | "card";
+// What the piece is of. Drives the Pets / Plants / People filter on the shop page.
+// Pieces with a figure or a face in them are "people", even when there are flowers too.
+export type Category = "pets" | "plants" | "people";
 export type Wall = "terracotta" | "pink" | "teal" | "mustard" | "sky" | "orange" | "paper";
 
 export type Artwork = {
@@ -21,6 +24,7 @@ export type Artwork = {
   price: number; // US dollars
   available: boolean; // false = already collected
   format: Format;
+  category: Category;
   size: string;
   medium: string;
   series?: string;
@@ -45,6 +49,7 @@ export type Artwork = {
 export const artworks: Artwork[] = [
   {
     slug: "glorious-bloom",
+    category: "people",
     wall: "mustard",
     title: "Glorious Bloom",
     price: 400,
@@ -64,6 +69,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "rooted-in-radiance",
+    category: "people",
     wall: "teal",
     title: "Rooted in Radiance",
     price: 250,
@@ -84,6 +90,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "in-full-bloom",
+    category: "people",
     wall: "sky",
     title: "In Full Bloom",
     price: 250,
@@ -103,6 +110,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "crowned-in-confidence",
+    category: "people",
     wall: "pink",
     title: "Crowned in Confidence",
     price: 250,
@@ -124,6 +132,7 @@ export const artworks: Artwork[] = [
   // Photos are Grace's own (localPhoto: true), so they are used instead of the Square photo.
   {
     slug: "covered-in-color",
+    category: "people",
     wall: "sky",
     title: "Covered in Color",
     price: 30,
@@ -138,6 +147,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "blue-hair-day",
+    category: "people",
     wall: "mustard",
     title: "Blue Hair Day",
     price: 30,
@@ -152,6 +162,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "garden-face",
+    category: "people",
     wall: "pink",
     title: "Garden Face",
     price: 30,
@@ -166,6 +177,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "white-line",
+    category: "people",
     wall: "pink",
     title: "White Line",
     price: 30,
@@ -180,6 +192,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "orange-cap",
+    category: "people",
     wall: "teal",
     title: "Orange Cap",
     price: 30,
@@ -194,6 +207,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "pink-palm",
+    category: "plants",
     wall: "sky",
     title: "Pink Palm",
     price: 30,
@@ -208,6 +222,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "hidden-garden",
+    category: "people",
     wall: "terracotta",
     title: "Hidden Garden",
     price: 30,
@@ -222,6 +237,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "blue-hair-and-a-bee",
+    category: "people",
     wall: "mustard",
     title: "Blue Hair and a Bee",
     price: 30,
@@ -236,6 +252,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "hoop-earrings",
+    category: "people",
     wall: "orange",
     title: "Hoop Earrings",
     price: 30,
@@ -250,6 +267,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "wings",
+    category: "people",
     wall: "mustard",
     title: "Wings",
     price: 30,
@@ -264,6 +282,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "curls-and-color",
+    category: "people",
     wall: "teal",
     title: "Curls and Color",
     price: 30,
@@ -278,6 +297,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "orange-blossoms",
+    category: "people",
     wall: "sky",
     title: "Orange Blossoms",
     price: 30,
@@ -292,6 +312,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "covered-in-color-ii",
+    category: "people",
     wall: "pink",
     title: "Covered in Color II",
     price: 30,
@@ -306,6 +327,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "green-hair",
+    category: "people",
     wall: "mustard",
     title: "Green Hair",
     price: 30,
@@ -320,6 +342,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "purple-hair",
+    category: "people",
     wall: "teal",
     title: "Purple Hair",
     price: 30,
@@ -334,6 +357,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "white-vase",
+    category: "plants",
     wall: "sky",
     title: "White Vase",
     price: 30,
@@ -348,6 +372,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "wild-garden",
+    category: "plants",
     wall: "terracotta",
     title: "Wild Garden",
     price: 30,
@@ -363,6 +388,7 @@ export const artworks: Artwork[] = [
   // New work, December 2026. Paintings on paper, newest first.
   {
     slug: "flowers-in-teal",
+    category: "people",
     title: "Flowers in Teal",
     price: 100,
     square: { code: "143", itemId: "WSGSLNPXOBCRMQ4KLMUANRND" },
@@ -377,6 +403,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "stripes-and-blossoms",
+    category: "people",
     title: "Stripes and Blossoms",
     price: 100,
     square: { code: "144", itemId: "36LEVEAIWGYO34J6NC2IJAT5" },
@@ -391,6 +418,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "sharp-bob",
+    category: "people",
     title: "Sharp Bob",
     price: 100,
     square: { code: "142", itemId: "W75J66MJTAK55VR6NMPBYDPG" },
@@ -405,6 +433,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "sunflower-crown",
+    category: "people",
     title: "Sunflower Crown",
     price: 100,
     square: { code: "141", itemId: "KQMJ34OBU6FB4SXQ64H5VJ75" },
@@ -419,6 +448,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "pink-beret",
+    category: "people",
     title: "Pink Beret",
     price: 100,
     square: { code: "140", itemId: "B3QVISNC5H7D7EVEKCPLESZJ" },
@@ -433,6 +463,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "white-collar",
+    category: "people",
     title: "White Collar",
     price: 100,
     square: { code: "145", itemId: "2D33UCLQKU7FGV5UDKNEBMIK" },
@@ -447,6 +478,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "one-big-bloom",
+    category: "plants",
     title: "One Big Bloom",
     price: 100,
     square: { code: "136", itemId: "JW2NQ4XV7Z2JV7LTGP6AZFS5" },
@@ -461,6 +493,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "yellow-flowers-blue-vase",
+    category: "plants",
     title: "Yellow Flowers, Blue Vase",
     price: 100,
     square: { code: "137", itemId: "LJK5H3SWH2BIS7UANTIO4LYS" },
@@ -475,6 +508,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "green-skirt",
+    category: "people",
     title: "Green Skirt",
     price: 100,
     square: { code: "138", itemId: "VNNOBM555GKWGLUYSJ2SNE53" },
@@ -489,6 +523,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "white-dress",
+    category: "people",
     title: "White Dress",
     price: 100,
     square: { code: "135", itemId: "LWFCB2BHGHDR7ULI7D4EIB7M" },
@@ -504,6 +539,7 @@ export const artworks: Artwork[] = [
   // New work, October 2026. Paintings on paper are 9 x 12 in (confirm with Grace).
   {
     slug: "daffodil-crown",
+    category: "people",
     title: "Daffodil Crown",
     price: 100,
     square: { code: "30", itemId: "VSUZV7PMHY6NKFQKGE6PXCJ5", variationId: "ORSYLBYVPFQKTMDUYH4TPHH4" },
@@ -518,6 +554,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "brushed-open",
+    category: "people",
     title: "Brushed Open",
     price: 100,
     square: { code: "114", itemId: "RCYVCG2CUZLDH7N5DTFLHCZQ", variationId: "ORYVHA2VWFO3KRT245MRX7N4" },
@@ -532,6 +569,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "pink-lilies",
+    category: "plants",
     title: "Pink Lilies",
     price: 100,
     square: { code: "53", itemId: "PJAVO3J4T3FJ6KJZJHETYBJX", variationId: "PM55WLZEC2HOHD7CS6KLPI6Y" },
@@ -546,6 +584,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "tulip-season",
+    category: "people",
     title: "Tulip Season",
     price: 100,
     square: { code: "76", itemId: "C2N6MLZWZNKFBSSMCR2GIQH3", variationId: "ZAI32OWKY7MEMS6ICOZ4K7AR" },
@@ -560,6 +599,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "violet-bloom",
+    category: "people",
     title: "Violet Bloom",
     price: 100,
     square: { code: "93", itemId: "AQEM5REN7CSO3CAOOJHXXLKB", variationId: "JNLJBN3QAQDGSSQH3WSKUJTS" },
@@ -574,6 +614,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "among-the-lilies",
+    category: "people",
     title: "Among the Lilies",
     price: 100,
     square: { code: "03", itemId: "A74M5WSH4OV5HLI4AD6GVCDD", variationId: "IAIZEIHJ5E2AXYBGW3FFSMU3" },
@@ -588,6 +629,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "sky-blue-hair",
+    category: "people",
     title: "Sky Blue Hair",
     price: 100,
     square: { code: "97", itemId: "WSLQ4TOSWVXGM7Q4NF3IJ2P7", variationId: "T5U3BP3TYZILIURDIDSBXN33" },
@@ -602,6 +644,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "patchwork",
+    category: "people",
     title: "Patchwork",
     price: 100,
     square: { code: "86", itemId: "HR4U2EOEGQR74XAXWZLJT6OC", variationId: "W4XR3JEU474GAT6JCTW3L2MB" },
@@ -616,6 +659,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "confetti-curls",
+    category: "people",
     title: "Confetti Curls",
     price: 100,
     square: { code: "91", itemId: "55DDHDU5NJK7EYLRZDODP2JV", variationId: "PR6PQ3UAY7F7R45V6TV6FSWW" },
@@ -630,6 +674,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "two-puffs",
+    category: "people",
     title: "Two Puffs",
     price: 100,
     square: { code: "73", itemId: "TS3F6UD46AMDT3Z2OXD2QZMC", variationId: "EZ23AVLTBIM2SM723UBIZPWH" },
@@ -642,8 +687,40 @@ export const artworks: Artwork[] = [
     story: ["A girl with two puffs tied with orange flowers, a blue shirt and a little orange bouquet at her collar, against a clear sky blue."],
     image: "/art/two-puffs.jpg",
   },
+  // Pets on paper, December 2026. Confirm sizes with Grace.
+  {
+    slug: "blackbird-and-berries",
+    category: "pets",
+    title: "Blackbird and Berries",
+    price: 100,
+    square: { code: "06", itemId: "A57U2QJWI3LY4GXHBLDLZIEM" },
+    available: true,
+    format: "paper",
+    wall: "terracotta",
+    localPhoto: true,
+    size: "9 x 12 in",
+    medium: "Hand-painted on paper",
+    story: ["A black bird reaching for a red berry beside a tall potted plant, with more berries floating above, on leafy green."],
+    image: "/art/blackbird-and-berries.jpg",
+  },
+  {
+    slug: "orange-parrot",
+    category: "pets",
+    title: "Orange Parrot",
+    price: 100,
+    square: { code: "41", itemId: "DLXJIWNK7WL6XS46YOTZEDUC" },
+    available: true,
+    format: "paper",
+    wall: "orange",
+    localPhoto: true,
+    size: "9 x 12 in",
+    medium: "Hand-painted on paper",
+    story: ["A bright orange parrot with a deep blue wing and a long brown tail, alone on a plain slate gray background."],
+    image: "/art/orange-parrot.jpg",
+  },
   {
     slug: "swirl-bouquet",
+    category: "plants",
     localPhoto: true,
     title: "Swirl Bouquet",
     price: 30,
@@ -658,6 +735,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "orange-sky",
+    category: "people",
     localPhoto: true,
     title: "Orange Sky",
     price: 30,
@@ -672,6 +750,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "three-friends",
+    category: "people",
     localPhoto: true,
     title: "Three Friends",
     price: 30,
@@ -686,6 +765,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "sideways-glance",
+    category: "people",
     localPhoto: true,
     title: "Sideways Glance",
     price: 30,
@@ -700,6 +780,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "color-blocked",
+    category: "people",
     localPhoto: true,
     title: "Color Blocked",
     price: 30,
@@ -714,6 +795,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "silver-lines",
+    category: "people",
     localPhoto: true,
     title: "Silver Lines",
     price: 30,
@@ -728,6 +810,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "little-bouquet",
+    category: "plants",
     localPhoto: true,
     title: "Little Bouquet",
     price: 30,
@@ -740,9 +823,266 @@ export const artworks: Artwork[] = [
     story: ["A small tan vase holding a bunch of tiny flowers in red, blue, white and orange, on purple with a strip of green."],
     image: "/art/little-bouquet.jpg",
   },
+  // Pet cards, December 2026. Pet cards don't count toward maxCardsOnSite.
+  {
+    slug: "school-of-fish",
+    category: "pets",
+    title: "School of Fish",
+    price: 30,
+    square: { code: "C325", itemId: "7KS7TCCWMT4VMBI4PENSLPZZ" },
+    available: true,
+    format: "card",
+    wall: "sky",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["Four fish drawn in white line, swimming over a bright reef of blue, yellow, pink and orange."],
+    image: "/art/school-of-fish.jpg",
+  },
+  {
+    slug: "school-of-fish-ii",
+    category: "pets",
+    title: "School of Fish II",
+    price: 30,
+    square: { code: "C326", itemId: "C2ESKC27IUDHBTLFFHGH747V" },
+    available: true,
+    format: "card",
+    wall: "mustard",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["Fish drawn in white line over purple, orange and yellow. A second take on School of Fish. The photo shows part of the painting."],
+    image: "/art/school-of-fish-ii.jpg",
+  },
+  {
+    slug: "flower-hen",
+    category: "pets",
+    title: "Flower Hen",
+    price: 30,
+    square: { code: "C367", itemId: "45LRMKMXWJIFBO2Z6HNTYT2W" },
+    available: true,
+    format: "card",
+    wall: "mustard",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["A round yellow hen covered in green and blue flowers, standing in front of soft red, green and blue stripes."],
+    image: "/art/flower-hen.jpg",
+  },
+  {
+    slug: "long-lashes",
+    category: "pets",
+    title: "Long Lashes",
+    price: 30,
+    square: { code: "C306", itemId: "SOLMOAUE4L62KK65QR4QRESH" },
+    available: true,
+    format: "card",
+    wall: "teal",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["A cat with heavy lashes and pink ears, in patches of orange, rust, blue and green. Her tail curls up beside her on teal."],
+    image: "/art/long-lashes.jpg",
+  },
+  {
+    slug: "wide-eyed-cat",
+    category: "pets",
+    title: "Wide-Eyed Cat",
+    price: 30,
+    square: { code: "C307", itemId: "SDJKZWGSQZPSE3K4YKK3DHMR" },
+    available: true,
+    format: "card",
+    wall: "mustard",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["A cat with big purple eyes, one orange ear, one blue ear and long white whiskers, on textured olive gold."],
+    image: "/art/wide-eyed-cat.jpg",
+  },
+  {
+    slug: "midnight-cat",
+    category: "pets",
+    title: "Midnight Cat",
+    price: 30,
+    square: { code: "C353", itemId: "VHQYWQMUWRBDFPCQX5NFZZ44" },
+    available: true,
+    format: "card",
+    wall: "orange",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["A black cat covered in small white, blue and yellow flowers, with her tail up, on bright red-orange."],
+    image: "/art/midnight-cat.jpg",
+  },
+  {
+    slug: "midnight-cat-ii",
+    category: "pets",
+    title: "Midnight Cat II",
+    price: 30,
+    square: { code: "C379", itemId: "ZB475UVGWFSQMXXMRN43UZ5A" },
+    available: true,
+    format: "card",
+    wall: "terracotta",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["A second take on Midnight Cat, with fuller purple leaves and white flowers, on bright red-orange."],
+    image: "/art/midnight-cat-ii.jpg",
+  },
+  {
+    slug: "shaggy-dog",
+    category: "pets",
+    title: "Shaggy Dog",
+    price: 30,
+    square: { code: "C363", itemId: "YY7LCUG3DJTZWGWML6BSG6Q2" },
+    available: true,
+    format: "card",
+    wall: "pink",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["A shaggy gray dog with brown eyes and a blue patch over one of them, in front of pink, blue and green polka dots."],
+    image: "/art/shaggy-dog.jpg",
+  },
+  {
+    slug: "polka-dot-cat",
+    category: "pets",
+    title: "Polka Dot Cat",
+    price: 30,
+    square: { code: "C366", itemId: "232TJBWXZJRZT5TMVJTZPEN3" },
+    available: true,
+    format: "card",
+    wall: "sky",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["A gray cat with big brown eyes and orange whiskers, in front of pink, blue and green polka dots."],
+    image: "/art/polka-dot-cat.jpg",
+  },
+  {
+    slug: "worried-dog",
+    category: "pets",
+    title: "Worried Dog",
+    price: 30,
+    square: { code: "C364", itemId: "EMNN7NSSJEJQ7IZRQBY437KL" },
+    available: true,
+    format: "card",
+    wall: "sky",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["A floppy-eared dog in blue, white and coral, with green eyebrows and a very worried face, on deep blue."],
+    image: "/art/worried-dog.jpg",
+  },
+  {
+    slug: "worried-cat",
+    category: "pets",
+    title: "Worried Cat",
+    price: 30,
+    square: { code: "C365", itemId: "QVKYCBSDK7J6ZBCEC7LIVKMI" },
+    available: true,
+    format: "card",
+    wall: "pink",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["A wide-eyed cat in pink, teal and coral, with bright green whiskers and a frown, on deep blue."],
+    image: "/art/worried-cat.jpg",
+  },
+  {
+    slug: "head-tilt",
+    category: "pets",
+    title: "Head Tilt",
+    price: 30,
+    square: { code: "C368", itemId: "FXR2FJWYR4EMTAO6UIAHDS5P" },
+    available: true,
+    format: "card",
+    wall: "pink",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["A blue cat with one big ear up and her head tilted to the side, streaked with green and red, on purple."],
+    image: "/art/head-tilt.jpg",
+  },
+  {
+    slug: "garden-dog",
+    category: "pets",
+    title: "Garden Dog",
+    price: 30,
+    square: { code: "C377", itemId: "P7DBVZ2ZSMRLRATSCIVA5OIS" },
+    available: true,
+    format: "card",
+    wall: "mustard",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["A black dog with long floppy ears, covered in pink, orange, white and blue flowers, on golden yellow."],
+    image: "/art/garden-dog.jpg",
+  },
+  {
+    slug: "garden-dog-ii",
+    category: "pets",
+    title: "Garden Dog II",
+    price: 30,
+    square: { code: "C378", itemId: "RMBKUIMFG5AUYXIDWH2UQH53" },
+    available: true,
+    format: "card",
+    wall: "teal",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["A second take on Garden Dog, with strings of purple buds and tall blue leaves, on golden yellow."],
+    image: "/art/garden-dog-ii.jpg",
+  },
+  {
+    slug: "flower-pup",
+    category: "pets",
+    title: "Flower Pup",
+    price: 30,
+    square: { code: "C402", itemId: "277JWIUKCWBWCV4NXJA3P24H" },
+    available: true,
+    format: "card",
+    wall: "pink",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["A black dog with one closed eye and white lashes, covered in pink, yellow and orange flowers, on a scratchy white, red and green background."],
+    image: "/art/flower-pup.jpg",
+  },
+  {
+    slug: "flower-pup-ii",
+    category: "pets",
+    title: "Flower Pup II",
+    price: 30,
+    square: { code: "C403", itemId: "IYQFEN24SHIS2SCKK2QHCRSI" },
+    available: true,
+    format: "card",
+    wall: "terracotta",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["A second take on Flower Pup, with a big yellow flower at the top and strings of blue dots, on scratchy white, red and green."],
+    image: "/art/flower-pup-ii.jpg",
+  },
+  {
+    slug: "patchwork-cat-ii",
+    category: "pets",
+    title: "Patchwork Cat II",
+    price: 30,
+    square: { code: "C452", itemId: "YY3CXZLQJ72CHGCYJ62SRCGE" },
+    available: true,
+    format: "card",
+    wall: "orange",
+    localPhoto: true,
+    size: "5 x 7 in card",
+    medium: "Hand-painted on paper",
+    story: ["A cat in patches of orange, red, blue and white, with white whiskers and a red neck, on textured green."],
+    image: "/art/patchwork-cat-ii.jpg",
+  },
   // New cards, December 2026.
   {
     slug: "blue-vase",
+    category: "plants",
     title: "Blue Vase",
     price: 30,
     square: { code: "C446", itemId: "X6DUTTBN4CMK3MCV4XB7XKCQ" },
@@ -757,6 +1097,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "coral-bloom",
+    category: "plants",
     title: "Coral Bloom",
     price: 30,
     square: { code: "C443", itemId: "B6CHYHGD64CUI2UGVWVSK4C7" },
@@ -771,6 +1112,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "echo",
+    category: "people",
     title: "Echo",
     price: 30,
     square: { code: "C430", itemId: "LKAJDGV62GVAUB2KSUTWVA2O" },
@@ -785,6 +1127,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "good-dog",
+    category: "pets",
     title: "Good Dog",
     price: 30,
     square: { code: "C400", itemId: "7GLMFP3L7VII7IEJDBHCIVCD" },
@@ -799,6 +1142,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "garden-cape",
+    category: "people",
     title: "Garden Cape",
     price: 30,
     square: { code: "C421", itemId: "NN5NV4DRFYQ2I3ZIZDF6DQ2X" },
@@ -813,6 +1157,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "one-eye-closed",
+    category: "people",
     title: "One Eye Closed",
     price: 30,
     square: { code: "C399", itemId: "RO4RF64RPBEKHUBT53UWCA6I" },
@@ -827,6 +1172,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "speaking-flowers",
+    category: "people",
     title: "Speaking Flowers",
     price: 30,
     square: { code: "C407", itemId: "3AY7FOXS434W7TJOKB4W5QWR" },
@@ -841,6 +1187,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "patchwork-cat",
+    category: "pets",
     title: "Patchwork Cat",
     price: 30,
     square: { code: "C451", itemId: "T4OTRQPRXM5EFJFZ7SAPYICT" },
@@ -855,6 +1202,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "polka-dot-top",
+    category: "people",
     title: "Polka Dot Top",
     price: 30,
     square: { code: "C454", itemId: "WFEOWRBT6VH4ANY6AP56FOAT" },
@@ -869,6 +1217,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "flourish",
+    category: "people",
     wall: "mustard",
     title: "Flourish",
     price: 250,
@@ -887,6 +1236,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "its-my-time",
+    category: "people",
     wall: "teal",
     title: "It's My Time",
     price: 400,
@@ -904,6 +1254,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "surviving-corporate-america",
+    category: "people",
     wall: "sky",
     title: "Surviving Corporate America",
     price: 200,
@@ -919,6 +1270,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "fully-seen",
+    category: "people",
     wall: "teal",
     title: "Fully Seen",
     price: 400,
@@ -935,6 +1287,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "bright-and-grounded",
+    category: "people",
     wall: "pink",
     title: "Bright and Grounded",
     price: 30,
@@ -950,6 +1303,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "every-side-of-me",
+    category: "people",
     wall: "mustard",
     title: "Every Side of Me",
     price: 30,
@@ -965,6 +1319,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "layered-beauty",
+    category: "people",
     wall: "terracotta",
     title: "Layered Beauty",
     price: 30,
@@ -980,6 +1335,7 @@ export const artworks: Artwork[] = [
   },
   {
     slug: "family-unit",
+    category: "people",
     wall: "sky",
     title: "Family Unit",
     price: 30,
